@@ -9,8 +9,12 @@ wheels/
 # Virtual environments
 .venv
 
-# customization files
+# Private files (not published)
 documentation/
 .env
+eval_results.csv
+
+# Documents: only the synthetic manual is published
 data/*
 !data/.gitkeep
+!data/manual_transacpay.txt

@@ -45,12 +45,20 @@ class RAGNodes:
         context = "\n\n".join([doc.page_content for doc in state.retrieved_docs])
         
         # Create prompt
-        prompt = f"""Answer the question based on the context.
+        # Create prompt
+        prompt = f"""Always answer in English.
+            You are answering questions about the user's documents.
+            Use ONLY the context below. You may summarize, combine and reason over it
+            (for example, describe what a paper proposes from its title and abstract).
+            If the context only partially answers, give what is there and say what is missing.
+            If the context has nothing relevant, reply exactly:
+            "I cannot find that information in the documents."
+            Do not use outside knowledge.
 
-        Context:
-        {context}
+            Context:
+            {context}
 
-        Question: {state.question}"""
+            Question: {state.question}"""
         
         # Generate response
         response = self.llm.invoke(prompt)

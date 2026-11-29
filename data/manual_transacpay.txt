@@ -1,0 +1,41 @@
+TRANSACPAY INTERNAL OPERATIONS MANUAL
+Version 3.2 - Fictional document for RAG testing
+
+1. System overview
+
+TransacPay is the transactional system that processes payments for the fictional company Andina Retail.
+It runs in three environments: development (DEV), pre-production (QA) and production (PROD).
+The main database is called tpay_core and runs on PostgreSQL 15.
+The system processes an average of 48,000 transactions per day, with a peak of 3,200 transactions per hour on Fridays between 18:00 and 20:00.
+
+2. Error codes
+
+TP-101: Insufficient balance. The transaction is rejected and is not retried.
+TP-204: Bank timeout. The transaction is retried automatically up to 3 times, with 30 seconds between attempts.
+TP-305: Card blocked by the issuing bank. The customer is notified by email and the transaction is not retried.
+TP-412: Invalid merchant data. It must be reviewed by the Integrations team.
+TP-500: Internal system error. A priority P1 incident must be opened immediately.
+
+3. Maintenance windows
+
+Scheduled production maintenance takes place on the second Sunday of every month, from 02:00 to 05:00.
+During maintenance, transactions are stored in a queue called tpay_queue and processed when maintenance ends.
+Production deployments are forbidden on days 28, 29, 30 and 31 of every month, because of the accounting close.
+
+4. Incident priorities
+
+P1: The system is not processing payments. Maximum response time: 15 minutes. The shift lead and the IT manager must be notified.
+P2: Errors in more than 5% of transactions. Maximum response time: 1 hour.
+P3: Isolated errors affecting few customers. Maximum response time: 1 business day.
+
+5. Contacts
+
+The system is owned by the Payments Platform team.
+The night shift lead can be reached at extension 4471.
+Incidents are logged in the internal tool called Faro.
+
+6. Reconciliation rules
+
+Reconciliation with the banks runs every day at 06:30.
+If the difference between what TransacPay recorded and what the bank reported exceeds 500 soles, a reconciliation alert is raised and it must be reviewed manually before 10:00.
+Transactions that remain unconfirmed for more than 72 hours are marked with the status EXPIRED.

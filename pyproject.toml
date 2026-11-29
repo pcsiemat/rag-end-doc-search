@@ -1,7 +1,7 @@
 [project]
 name = "rag-end-doc-search"
 version = "0.1.0"
-description = "Add your description here"
+description = "Document Q&A with Simple RAG vs. ReAct Agent (LangGraph, FAISS), with real sources and an evaluation set"
 readme = "README.md"
 requires-python = ">=3.13.2"
 dependencies = [

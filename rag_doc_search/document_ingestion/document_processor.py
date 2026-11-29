@@ -62,7 +62,7 @@ class DocumentProcessor:
             List of loaded documents
 
         Example:
-            >>> processor.load_documents(["https://ejemplo.com", "data", "notas.txt"])
+            >>> processor.load_documents(["https://example.com", "data", "notes.txt"])
         """
         docs: List[Document] = []
         for src in sources:
