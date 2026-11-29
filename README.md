@@ -241,4 +241,4 @@ This project started from the **DocRAGSearch** project by **Krish Naik** (Ai Pro
 **Edilberto Matos**
 
 - GitHub: [@pcsiemat](https://github.com/pcsiemat)
-- LinkedIn: [your-linkedin-url](https://www.linkedin.com/in/christian-matos-sanchez/)
+- LinkedIn:  [Edilberto Matos](https://www.linkedin.com/in/christian-matos-sanchez/)
