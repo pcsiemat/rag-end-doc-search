@@ -223,7 +223,7 @@ eval.py                            # evaluation set
 
 This project started from the **DocRAGSearch** project by **Krish Naik** (Ai Pro Projects): the base folder structure, the first Streamlit UI and the graph setup come from that project.
 
-**My work focused on reliability:** fixing the agent tools for recent LangGraph versions, the balanced prompt, real agent sources, the engine switch and two-level caching, configurable models and retrieval, error handling and API identity for external tools, and the evaluation set — including the synthetic document and the trap question — with every decision above backed by its results.
+**My work focused on reliability:** a mode switch between both engines (in the original, one import had to be commented out to use the other), fixing the agent tools for recent LangGraph versions, the balanced prompt, real agent sources, chunk size tuning, two-level caching, configurable models and retrieval, error handling and API identity for external tools, and the evaluation set — including the synthetic document and the trap question — with every decision above backed by its results.
 
 ---
 
